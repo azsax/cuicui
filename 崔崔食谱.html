@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>家常美味菜单</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Roboto, 'Microsoft YaHei', sans-serif;
+    }
+
+    body {
+      background-color: #f8f9fa;
+      color: #333;
+      padding-bottom: 60px;
+    }
+
+    header {
+      background-color: #fff;
+      padding: 30px 20px;
+      text-align: center;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    header h1 {
+      font-size: 32px;
+      color: #d97706;
+      font-weight: 600;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+
+    .section-title {
+      font-size: 24px;
+      margin: 50px 0 25px;
+      color: #333;
+      border-left: 6px solid #d97706;
+      padding-left: 14px;
+      font-weight: 600;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 28px;
+    }
+
+    .dish-card {
+      background: #fff;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .dish-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+    }
+
+    .dish-img {
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+    }
+
+    .dish-info {
+      padding: 20px;
+      text-align: center;
+    }
+
+    .dish-name {
+      font-size: 20px;
+      font-weight: 600;
+      color: #222;
+    }
+
+    /* 详情页样式 */
+    .detail-page {
+      max-width: 750px;
+      margin: 40px auto;
+      padding: 35px;
+      background: #fff;
+      border-radius: 18px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.07);
+      display: none;
+    }
+
+    .detail-page.active {
+      display: block;
+    }
+
+    .detail-img {
+      width: 100%;
+      max-height: 380px;
+      object-fit: cover;
+      border-radius: 14px;
+      margin-bottom: 25px;
+    }
+
+    .back-btn {
+      padding: 10px 20px;
+      background: #d97706;
+      color: #fff;
+      border-radius: 8px;
+      font-size: 15px;
+      border: none;
+      cursor: pointer;
+      transition: 0.2s;
+      margin-bottom: 20px;
+    }
+
+    .back-btn:hover {
+      background: #b86605;
+    }
+
+    .detail-page h1 {
+      color: #d97706;
+      margin-bottom: 15px;
+    }
+
+    .detail-page p {
+      font-size: 16px;
+      line-height: 1.7;
+      color: #444;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>家常美味 · 精选菜单</h1>
+  </header>
+
+  <!-- 菜单列表 -->
+  <div class="container" id="menu-list">
+    <h2 class="section-title">营养粥品</h2>
+    <div class="menu-grid">
+      <div class="dish-card" onclick="showDetail('heimizhou')">
+        <img src="https://picsum.photos/id/139/600/400" class="dish-img">
+        <div class="dish-info">
+          <div class="dish-name">黑米粥</div>
+        </div>
+      </div>
+
+      <div class="dish-card" onclick="showDetail('lianzizhou')">
+        <img src="https://picsum.photos/id/136/600/400" class="dish-img">
+        <div class="dish-info">
+          <div class="dish-name">莲子粥</div>
+        </div>
+      </div>
+
+      <div class="dish-card" onclick="showDetail('xiaomizhou')">
+        <img src="https://picsum.photos/id/132/600/400" class="dish-img">
+        <div class="dish-info">
+          <div class="dish-name">小米粥</div>
+        </div>
+      </div>
+    </div>
+
+    <h2 class="section-title">特色菜品</h2>
+    <div class="menu-grid">
+      <div class="dish-card" onclick="showDetail('tudousi')">
+        <img src="https://picsum.photos/id/292/600/400" class="dish-img">
+        <div class="dish-info">
+          <div class="dish-name">土豆丝</div>
+        </div>
+      </div>
+
+      <div class="dish-card" onclick="showDetail('yudoudoufu')">
+        <img src="https://picsum.photos/id/1086/600/400" class="dish-img">
+        <div class="dish-info">
+          <div class="dish-name">鱼炖豆腐</div>
+        </div>
+      </div>
+
+      <div class="dish-card" onclick="showDetail('jigongbao')">
+        <img src="https://picsum.photos/id/1067/600/400" class="dish-img">
+        <div class="dish-info">
+          <div class="dish-name">鸡公煲</div>
+        </div>
+      </div>
+    </div>
+
+    <h2 class="section-title">主食</h2>
+    <div class="menu-grid">
+      <div class="dish-card" onclick="showDetail('xuebibanmian')">
+        <img src="https://picsum.photos/id/1069/600/400" class="dish-img">
+        <div class="dish-info">
+          <div class="dish-name">雪碧拌面</div>
+        </div>
+      </div>
+
+      <div class="dish-card" onclick="showDetail('mifan')">
+        <img src="https://picsum.photos/id/1075/600/400" class="dish-img">
+        <div class="dish-info">
+          <div class="dish-name">米饭</div>
+        </div>
+      </div>
+
+      <div class="dish-card" onclick="showDetail('mantou')">
+        <img src="https://picsum.photos/id/1082/600/400" class="dish-img">
+        <div class="dish-info">
+          <div class="dish-name">馒头</div>
+        </div>
+      </div>
+
+      <div class="dish-card" onclick="showDetail('bingzi')">
+        <img src="https://picsum.photos/id/152/600/400" class="dish-img">
+        <div class="dish-info">
+          <div class="dish-name">饼子</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 详情页 -->
+  <div class="detail-page" id="detail-heimizhou">
+    <button class="back-btn" onclick="backToList()">← 返回菜单</button>
+    <img src="https://picsum.photos/id/139/1200/800" class="detail-img">
+    <h1>黑米粥</h1>
+    <p>精选优质黑米熬制，口感绵密，营养丰富，温润养胃，是早餐与日常的健康选择。</p>
+  </div>
+
+  <div class="detail-page" id="detail-lianzizhou">
+    <button class="back-btn" onclick="backToList()">← 返回菜单</button>
+    <img src="https://picsum.photos/id/136/1200/800" class="detail-img">
+    <h1>莲子粥</h1>
+    <p>新鲜莲子搭配糯米慢熬，清香软糯，清甜爽口，清心安神，老少皆宜。</p>
+  </div>
+
+  <div class="detail-page" id="detail-xiaomizhou">
+    <button class="back-btn" onclick="backToList()">← 返回菜单</button>
+    <img src="https://picsum.photos/id/132/1200/800" class="detail-img">
+    <h1>小米粥</h1>
+    <p>农家优质小米熬煮，色泽金黄，米油浓厚，健脾养胃，清淡又营养。</p>
+  </div>
+
+  <div class="detail-page" id="detail-tudousi">
+    <button class="back-btn" onclick="backToList()">← 返回菜单</button>
+    <img src="https://picsum.photos/id/292/1200/800" class="detail-img">
+    <h1>土豆丝</h1>
+    <p>新鲜土豆切丝，口感爽脆，家常经典下饭菜，简单又美味。</p>
+  </div>
+
+  <div class="detail-page" id="detail-yudoudoufu">
+    <button class="back-btn" onclick="backToList()">← 返回菜单</button>
+    <img src="https://picsum.photos/id/1086/1200/800" class="detail-img">
+    <h1>鱼炖豆腐</h1>
+    <p>鲜鱼搭配嫩豆腐慢炖，汤汁浓郁，鱼肉鲜嫩，豆腐入味，营养又鲜美。</p>
+  </div>
+
+  <div class="detail-page" id="detail-jigongbao">
+    <button class="back-btn" onclick="backToList()">← 返回菜单</button>
+    <img src="https://picsum.photos/id/1067/1200/800" class="detail-img">
+    <h1>鸡公煲</h1>
+    <p>秘制酱料炖煮鸡肉，肉质紧实入味，香味浓郁，下饭首选。</p>
+  </div>
+
+  <div class="detail-page" id="detail-xuebibanmian">
+    <button class="back-btn" onclick="backToList()">← 返回菜单</button>
+    <img src="https://picsum.photos/id/1069/1200/800" class="detail-img">
+    <h1>雪碧拌面</h1>
+    <p>网红特色拌面，口感筋道，酸甜开胃，清爽不腻。</p>
+  </div>
+
+  <div class="detail-page" id="detail-mifan">
+    <button class="back-btn" onclick="backToList()">← 返回菜单</button>
+    <img src="https://picsum.photos/id/1075/1200/800" class="detail-img">
+    <h1>米饭</h1>
+    <p>优质大米蒸煮而成，颗粒饱满，软糯香甜，百搭主食。</p>
+  </div>
+
+  <div class="detail-page" id="detail-mantou">
+    <button class="back-btn" onclick="backToList()">← 返回菜单</button>
+    <img src="https://picsum.photos/id/1082/1200/800" class="detail-img">
+    <h1>馒头</h1>
+    <p>传统手工馒头，松软劲道，麦香纯正，饱腹又健康。</p>
+  </div>
+
+  <div class="detail-page" id="detail-bingzi">
+    <button class="back-btn" onclick="backToList()">← 返回菜单</button>
+    <img src="https://picsum.photos/id/152/1200/800" class="detail-img">
+    <h1>饼子</h1>
+    <p>现做家常饼，外酥里软，香酥可口，经典主食。</p>
+  </div>
+
+  <script>
+    // 显示详情
+    function showDetail(id) {
+      document.getElementById('menu-list').style.display = 'none';
+      document.getElementById('detail-' + id).classList.add('active');
+    }
+
+    // 返回菜单
+    function backToList() {
+      const details = document.querySelectorAll('.detail-page');
+      details.forEach(item => item.classList.remove('active'));
+      document.getElementById('menu-list').style.display = 'block';
+    }
+  </script>
+</body>
+</html>
